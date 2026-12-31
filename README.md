@@ -1,135 +1,176 @@
-# Luna Nova Character Diagnosis
+Luna Nova: LWA Fan-Made Character Diagnosis
 
-**Version 2.0.3** · A responsive, fan-made *Little Witch Academia* character quiz.
+Little Witch Academia 非公式ファンメイドキャラクター診断
 
-This is a static website: no backend, account, build step, analytics, or third-party runtime dependency is required.
+⸻
 
-## What is included
+日本語
 
-- Three entry modes: personality similarity, friendship/teamwork compatibility, or both.
-- 13 character profiles, including Ursula/Shiny Chariot as one character entry.
-- 16 personality questions and 8 separate friendship-compatibility questions.
-- Eight interface languages: Japanese, English, Korean, Simplified Chinese, Traditional Chinese, Spanish, Brazilian Portuguese, and French.
-- Browser-language detection and a manual language selector. Changing language does not discard answers during a quiz.
-- Result explanations, evidence coverage, evidence-confidence notes, a character archive, top-candidate comparison tables, share/copy actions, and a downloadable result card.
-- Radio-style answer controls with arrow-key, Home/End, and 1–4 keyboard selection; focus is moved to the next question or result heading after navigation.
-- Responsive layout, visible focus indicators, and reduced-motion support.
-- Answer processing stays in the browser. The only value stored in local storage is the chosen language.
+Luna Novaは、『リトルウィッチアカデミア』のファンに向けて制作した非公式キャラクター診断サイトです。
 
-## Run locally (no server required)
+自分と性格が似ているキャラクターや、相性の良いキャラクターを診断できます。
 
-1. Extract the ZIP file.
-2. Double-click **`index.html`**.
-3. The diagnosis opens in your browser. No Python, terminal, internet connection, or local server is needed.
+主な機能
 
-`index.html` is a self-contained offline version: it includes the CSS, JavaScript, and `data.json` contents. The other project files remain available for editing and future development.
+* 性格診断：自分と最も性格が似ているキャラクターを診断。
+* 相性診断：友人やチームメイトとして相性の良いキャラクターを診断。
+* 総合診断：性格と相性の両方をまとめて診断。
+* 13人のキャラクタープロフィールを収録。
+* 日本語、英語、韓国語、簡体字中国語、繁体字中国語、スペイン語、ブラジルポルトガル語、フランス語の8言語に対応。
+* 詳細な診断結果、キャラクター比較、結果カードのダウンロード、共有機能。
+* スマートフォン・PCの両方に対応。
 
-### Developer mode (optional)
+アカウント登録やアプリのインストールは不要です。
 
-To work on the project as separate files, open `index.dev.html` through a local static server. For example:
+遊び方
 
-```bash
-python -m http.server 8000
-```
+1. サイトを開く。
+2. 診断モードを選択する。
+3. 質問に回答する。
+4. 診断結果を確認する。
 
-Then open `http://localhost:8000/index.dev.html`. This step is only for developers editing the source files; ordinary visitors should use `index.html`.
+診断について
 
-## Run the checks
+本診断は、2017年放送のTVアニメ『リトルウィッチアカデミア』におけるキャラクターの言動や描写をもとにした、ファンによる独自の解釈です。
 
-```bash
-python validate_project.py
-node --check app.js
-node smoke_test_runtime.cjs
-```
+性格類似度と相性診断は、それぞれ独立した基準で計算されます。
 
-`smoke_test_runtime.cjs` uses a lightweight DOM stub to cover application state and navigation. It is not a substitute for a real browser, screen-reader, or visual-layout test.
+性格類似度は12の特性、相性診断は8つの対人関係・交流傾向を使用します。
 
-## Publish
+キャラクターの描写から根拠を確認できる項目のみを評価対象とし、不明な情報を推測や平均値で補うことはありません。
 
-### GitHub Pages
+根拠の評価は以下の重みで計算されます。
 
-1. Create a repository.
-2. Upload the contents of this folder to the repository root.
-3. Open **Settings → Pages** and choose the branch and root folder.
-4. Save and open the published URL on a phone and desktop browser.
+* A = 1.00
+* B = 0.72
+* C = 0.42
 
-### Netlify / Cloudflare Pages
+根拠データのカバー率と信頼度は、マッチ度とは別に表示されます。十分な根拠がないキャラクターには、無理に順位を付けません。
 
-Deploy this folder as a static site. No build command is needed; use the project root as the publish directory.
+アナベルは、現在のプロフィールでは根拠が不足しているため、両方の診断でランキング対象外となっています。
 
-## Project files
+相性診断は友人・チームメイトとしての相性を想定したもので、恋愛的な相性を示すものではありません。
 
-- `index.html` – complete standalone version; double-click to run offline.
-- `index.dev.html` – editable multi-file document shell for development.
-- `styles.css` – responsive visual design and interaction refinements.
-- `app.js` – source JavaScript for navigation, quiz state, scoring, results, sharing, and result-card rendering. It reads embedded data in the standalone release and falls back to `data.json` in developer mode.
-- `data.json` – editable source for localized interface copy, question bank, character profiles, and scoring evidence metadata. The standalone `index.html` contains an identical embedded copy.
-- `GEMINI_HANDOFF_JA.md` – implementation brief and project constraints for a later refinement pass.
-- `validate_project.py` – structural and translation-integrity checks.
-- `smoke_test_runtime.cjs` – a lightweight runtime-flow test.
-- `VERSION.txt` – release metadata.
+診断結果や数値はすべて非公式のファンによる考察であり、公式設定や科学的な心理測定ではありません。
 
-## Scoring notes
+対応言語
 
-The scores are interpretive fan analysis of on-screen behavior, not official character statistics, psychological measurements, or scientific compatibility predictions.
+* 日本語
+* 英語
+* 韓国語
+* 簡体字中国語
+* 繁体字中国語
+* スペイン語
+* ブラジルポルトガル語
+* フランス語
 
-Personality similarity uses 12 traits. Friendship compatibility uses a separate set of 8 interaction preferences. They are calculated independently. For both modes, each character is compared only on dimensions with supporting information. Missing information is not replaced with an average or guessed value.
+各言語の文章はサイト内に収録されており、実行時の機械翻訳は使用していません。
 
-Evidence grades are translated into comparison weights: A = 1.00, B = 0.72, C = 0.42. The result displays evidence coverage and confidence separately from the match index. Characters with too few comparable dimensions remain in the character archive but are not assigned a misleading rank. Annabel remains unranked in both result systems because the current profile has too little evidence.
+著作権・免責事項
 
-The comparison table shows the user's response profile beside up to three eligible character profiles. A dash means a trait was not scored due to insufficient on-screen evidence.
+本サイトは非公式のファンメイドプロジェクトであり、『リトルウィッチアカデミア』の制作関係者および権利者とは一切関係ありません。また、公式からの公認・協賛を受けたものではありません。
 
-Compatibility profiles are editorial interpretations of friendship/teamwork style. They do not represent romantic compatibility.
+公式のアニメスクリーンショット、宣伝用イラスト、ロゴ、キャラクターイラストは収録していません。
 
-## Language and translation policy
+『リトルウィッチアカデミア』および関連キャラクターの権利は、それぞれの権利者に帰属します。
 
-All question prompts, choices, core UI strings, and character summaries are included separately for all eight locales. There is no machine translation at runtime. Spanish is written in broadly understandable neutral Spanish; Portuguese is Brazilian Portuguese; Simplified and Traditional Chinese are provided separately. Character names use localized/common forms where practical and international spellings where clearer.
+プライバシー
 
-Native-speaker review is still recommended before a public international launch. Automated checks can confirm completeness, but they cannot guarantee cultural nuance or translation naturalness.
+アクセス解析、トラッキングピクセル、外部フォント、外部APIは使用していません。
 
-## Art and copyright
+診断の回答はブラウザ内で処理され、サーバーへ送信されません。
 
-This package intentionally does not bundle official anime screenshots, key art, logos, or character illustrations. Result cards use original CSS/canvas decorations and character initials. Replace these with artwork only when you have permission or an appropriate license. The site is an unofficial fan project and is not affiliated with or endorsed by the rights holders.
+選択した言語はブラウザ内に保存されます。共有機能は、利用者が明示的に共有・コピーを選択した場合にのみ実行されます。
 
-## Privacy
+⸻
 
-There are no analytics scripts, tracking pixels, remote font requests, or API calls. The standalone `index.html` makes no network requests to load the app or its quiz data; quiz answers remain in JavaScript memory. Developer mode reads only its own local `data.json`. The language choice is saved locally in the browser. Sharing is initiated only when the visitor presses the share/copy control.
+ファンからファンへ。
 
-## Version 2.0.3 changes
+『リトルウィッチアカデミア』の世界を楽しんでください！
 
-- Clarified the small percentage in the candidate ranking as an explicitly labelled evidence-coverage value, and labelled the confidence value as well.
-- Removed the language-count and total-question-count figures from the home-page information strip; retained a compact character-archive count.
+⸻
 
-## Version 2.0.0 changes
+English
 
-- Improved screen-reader semantics for answer choices and progress/navigation labels.
-- Added arrow-key, Home/End, and 1–4 keyboard selection for answer choices.
-- Preserved focus after answer selection and moved focus to the next question/result title after navigation.
-- Removed the page-wide live region to avoid repeatedly announcing the entire interface.
-- Added localized labels for progress, overview, question navigation, and the load-error state; replaced several English-only Japanese labels with natural Japanese.
-- Added a collapsible comparison table for the user's profile and the top three eligible candidates.
-- Prevented a trait from appearing in both the “similarities” and “differences” lists.
-- Made ranking ties deterministic using coverage, evidence confidence, and stable roster order.
-- Improved text wrapping and layout of downloadable result cards for CJK and long localized names.
-- Removed the native restart confirmation dialog; restart is available as an explicit action on the results page.
-- Expanded structural checks and runtime flow coverage across all eight locales.
-- Kept the original question wording, character profile scores, evidence grades, scoring weights, and null-evidence policy unchanged.
+Luna Nova is an unofficial fan-made character diagnosis website created for Little Witch Academia fans around the world.
 
-## Known limitations before public release
+Discover which characters share your personality and which ones you might get along with!
 
-- The eight translations have not yet received independent native-speaker review.
-- The character scores are fan interpretations. This release preserves the original 13 character records, scores, confidence grades, episode anchors, and source URLs without changing them; it does not independently re-investigate every score or verify that every external source URL is still live. Review them against the selected canon scope (the 2017 TV anime) before treating the scoring as final.
-- Automated DOM-stub tests do not verify visual rendering, all current browsers, real assistive-technology behavior, or actual image export on every device. Perform those checks after deployment.
-- Set a canonical URL and social-preview image after choosing a public domain.
+Features
 
-## Version 2.0.3 changes
+* Personality Diagnosis — Find the character whose personality most closely resembles yours.
+* Friendship Compatibility — Discover which characters might make good friends or teammates.
+* Combined Diagnosis — Explore both results together.
+* 13 character profiles.
+* Support for 8 languages.
+* Detailed results, character comparisons, and explanations.
+* Downloadable result cards and sharing features.
+* Responsive design for smartphones and computers.
 
-- Added a fully self-contained `index.html` that opens with a double-click and works offline.
-- Embedded the same CSS, JavaScript, and quiz data into the standalone HTML; no local server or Python setup is needed for ordinary use.
-- Kept `index.dev.html`, `styles.css`, `app.js`, and `data.json` as editable development sources.
-- Added embedded-data-first loading with a `data.json` fallback for developer mode.
-- Kept the 2.0.0 diagnosis data, character records, questions, scoring formulas, confidence weights, and missing-data handling unchanged.
+No account or installation is required.
 
+How to Use
 
-## v2.0.3
-総合診断では、性格の近さと相性の2つのトップ結果を結果ページ上部に横並びで表示します。スマートフォンではコンパクトな2列カード、詳細な比較情報は従来どおり下部に表示します。
+1. Open the website.
+2. Choose your preferred diagnosis mode.
+3. Answer the questions.
+4. Explore your results!
+
+About the Diagnosis
+
+This diagnosis is based on interpretations of character behavior in the 2017 Little Witch Academia TV anime.
+
+Personality similarity and friendship compatibility are calculated independently.
+
+Personality similarity uses 12 traits, while friendship compatibility uses 8 interaction preferences.
+
+Scores are based only on dimensions supported by available character evidence. Missing information is not replaced with guessed or average values.
+
+Evidence grades are converted into comparison weights:
+
+* A = 1.00
+* B = 0.72
+* C = 0.42
+
+Evidence coverage and confidence are displayed separately from the match index. Characters without sufficient supporting information are not assigned misleading rankings.
+
+Annabel remains unranked in both result systems because the available profile evidence is insufficient.
+
+Friendship compatibility represents potential friendship and teamwork dynamics, not romantic compatibility.
+
+All scores and interpretations are unofficial fan analysis, not official character statistics or scientific psychological assessments.
+
+Supported Languages
+
+* Japanese
+* English
+* Korean
+* Simplified Chinese
+* Traditional Chinese
+* Spanish
+* Brazilian Portuguese
+* French
+
+Translations are included directly within the website. No machine translation is performed at runtime.
+
+Copyright and Disclaimer
+
+Luna Nova is an unofficial fan-made project and is not affiliated with, endorsed by, or sponsored by the creators or rights holders of Little Witch Academia.
+
+Official anime screenshots, promotional artwork, logos, and character illustrations are intentionally not included.
+
+All rights to Little Witch Academia and its characters belong to their respective rights holders.
+
+Privacy
+
+Luna Nova does not use analytics, tracking pixels, remote fonts, or external APIs.
+
+Diagnosis answers are processed in the browser and are not sent to a server.
+
+The selected language is saved locally in the browser. Sharing only occurs when the visitor explicitly chooses to use the share or copy function.
+
+⸻
+
+Made by fans, for fans.
+
+Enjoy exploring the world of Little Witch Academia!
