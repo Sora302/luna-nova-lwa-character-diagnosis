@@ -1,0 +1,3 @@
+Luna Nova Character Diagnosis v2.0.3
+Build date: 2026-12-31
+Standalone and development builds included.
